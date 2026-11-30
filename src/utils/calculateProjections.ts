@@ -15,7 +15,7 @@ export interface YearlyProjection{
 }
 
 
-function calculateProjection({ initialAmount, monthlyContribution, annualRate, years, inflationRate, adjustForInflation }: ProjectionParams) : YearlyProjection[] {
+function calculateProjection({ initialAmount, monthlyContribution, annualRate, years, inflationRate, adjustForInflation }: ProjectionParams) : YearlyProjection[]{
    const nominal : number = annualRate / 100
    const inflation : number = inflationRate / 100
    let effectiveAnnualRate : number;
