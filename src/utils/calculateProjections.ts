@@ -14,8 +14,7 @@ export interface YearlyProjection{
       totalInterest: number
 }
 
-
-function calculateProjection({ initialAmount, monthlyContribution, annualRate, years, inflationRate, adjustForInflation }: ProjectionParams) : YearlyProjection[]{
+export function calculateProjection({ initialAmount, monthlyContribution, annualRate, years, inflationRate, adjustForInflation }: ProjectionParams) : YearlyProjection[]{
    const nominal : number = annualRate / 100
    const inflation : number = inflationRate / 100
    let effectiveAnnualRate : number;
@@ -27,7 +26,7 @@ function calculateProjection({ initialAmount, monthlyContribution, annualRate, y
    const monthlyRate : number = effectiveAnnualRate / 12
    const results : YearlyProjection[] = []
     let currentValue = initialAmount 
-     let totalInvested = initialAmount
+    let totalInvested = initialAmount
 
     results.push({
     year : 0,
@@ -49,7 +48,7 @@ function calculateProjection({ initialAmount, monthlyContribution, annualRate, y
     projectedValue: Math.round(currentValue),
     totalInterest: Math.round(currentValue - totalInvested)
    })
+}  
 
-}
-   
+return results;
 }
