@@ -52,3 +52,4 @@ export function calculateProjection({ initialAmount, monthlyContribution, annual
 
 return results;
 }
+g

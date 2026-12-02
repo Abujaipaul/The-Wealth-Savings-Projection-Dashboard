@@ -8,7 +8,7 @@
 
 - [x] Pure TypeScript compound interest engine (monthly compounding + Fisher inflation adjustment)
 
-- [ ] Zustand global store with localStorage persistence & NGN/USD formatting
+- [ ] Zustand global store with localStorage persistence & NGN/USD formatting (ongoing)
 
 - [ ] Interactive input sliders, strategy presets, and KPI summary cards
 
