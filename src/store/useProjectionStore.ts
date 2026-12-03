@@ -22,33 +22,51 @@ interface ProjectionState extends ProjectionParams {
 
 export const useProjectionStore = create<ProjectionState>()(
   persist(
-    (set) => ({
-      ...DEFAULT_PARAMS,
-      currency: "NGN",
-      exchangeRate: 1600,
+    function (set) {
+      return {
+        ...DEFAULT_PARAMS,   // Spread the default parameters into the state 
+        currency: "NGN",
+        exchangeRate: 1600,
 
-      updateParams: (updates) =>
-        set((state) => ({
-          ...state,
-          ...updates,
-        })),
+        updateParams: function (updates) {
+          set(function (state) {
+            return {
+              ...state,
+              ...updates,
+            };
+          });
+        },
 
-      toggleCurrency: () =>
-        set((state) => ({
-          currency: state.currency === "NGN" ? "USD" : "NGN",
-        })),
+        toggleCurrency: function () {
+          set(function (state) {
+            return {
+              currency: state.currency === "NGN" ? "USD" : "NGN",
+            };
+          });
+        },
 
-      applyPreset: (preset) => {
-        const presetRates = {
-          conservative: 14,
-          moderate: 20,
-          aggressive: 28,
-        };
-        set({ annualRate: presetRates[preset] });
-      },
+        applyPreset: function (preset) {
+          const presetRates = {
+            conservative: 14,
+            moderate: 20,
+            aggressive: 28,
+          };
+          set(function () {
+            return {
+              annualRate: presetRates[preset],
+            };
+          });
+        },
 
-      resetDefaults: () => set({ ...DEFAULT_PARAMS }),
-    }),
+        resetDefaults: function () {
+          set(function () {
+            return {
+              ...DEFAULT_PARAMS,
+            };
+          });
+        },
+      };
+    },
     {
       name: "wealth-projection-storage",
     }
