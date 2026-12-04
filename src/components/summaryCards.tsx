@@ -1,7 +1,17 @@
-
+import { useProjectionStore } from "../store/useProjectionStore"
+import { formatMoney } from "../utils/formatMoney"
+import { calculateProjection } from "../utils/calculateProjections"
 
 
 export default function SummaryCards() {
+    const initialAmount = useProjectionStore((state) => state.initialAmount)
+    const monthlyContribution = useProjectionStore((state) => state.monthlyContribution)
+    const annualRate = useProjectionStore((state) => state.annualRate)
+    const years = useProjectionStore((state) => state.years)
+    const inflationRate = useProjectionStore((state) => state.inflationRate)
+    const adjustForInflation = useProjectionStore((state) => state.adjustForInflation)
+    const currency = useProjectionStore((state) => state.currency)
+    const exchangeRate = useProjectionStore((state) => state.exchangeRate)
 
   return (
   
