@@ -12,9 +12,9 @@ function App() {
     
      <div className="min-h-screen bg-slate-50 p-4 md:p-8">
      <div className=" mx-auto max-w-6xl space-y-6">
-      <div className='bg-white inline-block p-4 rounded'>
-        <h1>Wealth & Savings Projection</h1>
-        <button className={`${currency === "NGN" ? "text-green-300" : "text-orange-300"}`} onClick={() => toggleCurrency()}>Currency : {currency}</button>
+      <div className='bg-white flex items-center justify-between p-4 rounded'>
+        <h1 className='text-xl font-bold text-slate-900'>Wealth & Savings Projection</h1>
+        <button className='rounded-lg border border-emerald-600 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-700' onClick={() => toggleCurrency()}>Currency : {currency}</button>
       </div>
       <div className='grid grid-cols-1 lg:grid-cols-12 gap-6'>
         <div className='lg:col-span-4'>
