@@ -28,19 +28,20 @@ export default function ProjectionChart(){
                  <CartesianGrid strokeDasharray="3 3"/>
                  <YAxis domain={["dataMin", "dataMax"]}  />
                  <Tooltip  itemStyle={{color : '#50C878', fontWeight : 'bold'}} 
-                  formatter={(value : number, name : string) => {
+                  formatter={(value , name ) => {
                   const formattedValue = new Intl.NumberFormat('en-NG', {
                   style: 'currency',
                   currency: 'NGN',
                   maximumFractionDigits: 0,
-                   }).format(value);
+                   }).format(Number(value ?? 0));
 
                   const labelMap : Record<string, string> = {
                   totalInvested: 'Total Invested',
                   projectedValue: 'Projected Value',
                    };
-
-                  return [formattedValue, labelMap[name] || name];
+                   ///crazy antics here...
+                   const key = String(name ?? "")
+                  return [formattedValue, labelMap[key] || key];
                   }}
                   labelFormatter={(year) => `Year : ${year}`} 
                   labelStyle={{color : 'green', fontWeight : 'bold'}}/>
