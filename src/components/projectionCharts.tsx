@@ -28,7 +28,7 @@ export default function ProjectionChart(){
                  <CartesianGrid strokeDasharray="3 3"/>
                  <YAxis domain={["dataMin", "dataMax"]}  />
                  <Tooltip  itemStyle={{color : '#50C878', fontWeight : 'bold'}} 
-                  formatter={(value , name) => {
+                  formatter={(value : number, name : string) => {
                   const formattedValue = new Intl.NumberFormat('en-NG', {
                   style: 'currency',
                   currency: 'NGN',
