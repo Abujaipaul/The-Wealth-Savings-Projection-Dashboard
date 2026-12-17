@@ -4,6 +4,7 @@ import ProjectionControls from './components/projectionControls'
 import SummaryCards from './components/summaryCards'
 import { useProjectionStore } from './store/useProjectionStore'
 import ProjectionChart from './components/projectionCharts'
+import ProjectionTable from './components/projectionTable'
 
 function App() {
     const currency = useProjectionStore((state) => state.currency)
@@ -24,6 +25,7 @@ function App() {
         <div className='lg:col-span-8 space-y-6'>
            <SummaryCards />
            <ProjectionChart />
+           <ProjectionTable />
         </div>
       </div>    
       
