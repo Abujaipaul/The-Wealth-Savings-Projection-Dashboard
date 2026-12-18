@@ -67,22 +67,7 @@ Build for production
 
 npm run build
 
-
-Project Structure
-
-src/
-├── components/
-│   ├── projectionCharts.tsx     # Recharts AreaChart with NGN/USD tooltips
-│   ├── projectionControls.tsx   # Sliders, inputs, presets, and inflation toggle
-│   ├── projectionTable.tsx      # Year-by-year scrollable breakdown table
-│   └── summaryCards.tsx         # Live KPI summary cards
-├── store/
-│   └── useProjectionStore.ts    # Persisted Zustand store
-├── utils/
-│   ├── calculateProjections.ts  # Compound interest & Fisher equation engine
-│   └── formatMoney.ts           # Locale-aware NGN/USD formatter
-└── App.tsx                      # Dashboard layout & currency toggle header
-
+-----------
 
 Disclaimer
 
